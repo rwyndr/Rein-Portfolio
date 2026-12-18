@@ -24,7 +24,7 @@ if (menuToggle && navigation) {
 }
 
 const revealTargets = document.querySelectorAll(
-  ".section-heading, .project-card, .about-mark, .about-copy, .contact-section .eyebrow, .contact-section h2, .contact-link",
+  ".service-card, .recent-project-card, .certification-card, .certification-stat",
 );
 
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -44,3 +44,42 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 
   revealTargets.forEach((target) => revealObserver.observe(target));
 }
+
+document.querySelectorAll("[data-project-preview]").forEach((preview) => {
+  const slideButtons = [...preview.querySelectorAll("[data-slide-to]")];
+  const slideLabel = preview.querySelector("[data-preview-label]");
+  const firstSlideLabel = slideLabel ? slideLabel.textContent : "";
+
+  const showSlide = (slide) => {
+    const slideCount = slideButtons.length;
+    const activeSlide = ((slide % slideCount) + slideCount) % slideCount;
+    preview.dataset.slide = String(activeSlide);
+    preview.classList.toggle("is-alternate", activeSlide !== 0);
+
+    slideButtons.forEach((button, index) => {
+      button.setAttribute("aria-pressed", String(index === activeSlide));
+    });
+
+    if (slideLabel) {
+      slideLabel.textContent =
+        activeSlide === 0 ? firstSlideLabel : slideLabel.dataset.previewLabelAlt;
+    }
+  };
+
+  preview.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) {
+      return;
+    }
+
+    const button = event.target.closest("button");
+    if (!button || !preview.contains(button)) {
+      return;
+    }
+
+    if (button.hasAttribute("data-slide-direction")) {
+      showSlide(Number(preview.dataset.slide) + Number(button.dataset.slideDirection));
+    } else if (button.hasAttribute("data-slide-to")) {
+      showSlide(Number(button.dataset.slideTo));
+    }
+  });
+});

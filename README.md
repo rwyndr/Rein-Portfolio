@@ -8,10 +8,13 @@ Open `index.html` in a browser, or serve this folder with any static file server
 
 ## Personalize before publishing
 
-- Update the title, description, biography, and availability text in `index.html`.
-- Replace the three clearly labeled concept projects with your own work and links.
-- Add your email address to the `mailto:` link in the contact section.
-- Add your social profile links if you want them shown in the navigation or footer.
+- Update the title, description, introduction, and availability text in `index.html`.
+- Edit the service names and descriptions to match what you offer.
+- Replace the example skills in the scrolling technology list with your own tools.
+- Replace the sample project previews, descriptions, and categories with your own work.
+- Replace certification placeholders with your real credentials, files, and links.
+- Add your own social profile URLs and email address to the footer.
+- Connect the contact form preview to an email address or form service before enabling submissions.
 
 ## Deploy with GitHub and Vercel
 
