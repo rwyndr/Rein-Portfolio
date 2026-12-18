@@ -8,6 +8,7 @@ Open `index.html` in a browser, or serve this folder with any static file server
 
 ## Personalize before publishing
 
+- Place your hero portrait image in this folder as `profile.jpg`.
 - Update the title, description, introduction, and availability text in `index.html`.
 - Edit the service names and descriptions to match what you offer.
 - Replace the example skills in the scrolling technology list with your own tools.
